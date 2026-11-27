@@ -469,3 +469,57 @@ docs/
 ├── notebooks/
 ├── api/
 └── source/
+
+---
+
+eres un experto en python y redes neuronales, crea una plantilla de jupyper en el cuál crees las funciones necesarias y parametrizables para explicar la arquitectura de un modelo base estadístico/ML contra arquitecturas profundas (ej. LSTM/GRU con mecanismo de atención, TCN - Temporal Convolutional Networks, o N-BEATS/TFT) de modo que se pueda identificar el modelo campeón con evidencia (el usuario puede usar una o varias arquitecturas, por ejemplo una para explicar lstm otra para explicar TCN o de forma paralela). Para ello ten presente que luego se usaría un comando similar a este jupyter nbconvert D:\deep-learning-ws\notebooks\00_plantilla.ipynb --to slides --SlidesExporter.reveal_theme=serif --SlidesExporter.reveal_scroll=True --SlidesExporter.reveal_transition=none --output-dir docs para dejarlo en una presentación html reveals.js, entre las opciones a usar considera dividir la animación en 3 o 4 escenas cortas (Escena1_Forget, Escena2_Input, Escena3_Output), cada una en su propia celda configurada como Fragment o Sub-Slide en Reveal.js
+
+
+Eres un experto senior en Python, aprendizaje automático y redes neuronales, con experiencia en series temporales y en la presentación técnica de resultados de modelado para audiencias de negocio. Necesito que escribas un notebook de Jupyter parametrizable que explique, con evidencia, la arquitectura de un modelo base estadístico/ML frente a arquitecturas profundas, y que permita identificar el modelo campeón.
+
+Los modelos a comparar son:
+- Base estadístico/ML (por ejemplo ARIMA/ETS o un modelo de gradient boosting sobre features de rezagos).
+- Arquitecturas recurrentes con mecanismo de atención: LSTM y GRU con atención.
+- TCN (Temporal Convolutional Networks).
+- N-BEATS o TFT (Temporal Fusion Transformer).
+
+Requisitos del notebook:
+- Define funciones parametrizables (por ejemplo mediante un diccionario de configuración o parámetros al inicio) para entrenar, validar y evaluar cada modelo sobre el mismo conjunto de datos y la misma partición temporal, para que la comparación sea justa.
+- Implementa una función que describa la arquitectura de cada modelo (capas, número de parámetros, tamaño de ventana, mecanismo de atención cuando exista) de forma legible.
+- Calcula métricas de error comparables (por ejemplo MAE, RMSE, MAPE o sMAPE) y una validación con series de prueba fuera de muestra; incluye la comparación estadística de los errores cuando sea pertinente.
+- Incluye una función que seleccione el modelo campeón con criterio explícito y justificado por la evidencia, indicando también cuándo la diferencia no es significativa.
+- Usa nombres de celdas y secciones claros, con comentarios en español.
+
+Requisitos de presentación:
+- El notebook se exportará con `jupyter nbconvert D:\deep-learning-ws\notebooks\02_presentacion.ipynb --to slides --SlidesExporter.reveal_theme=serif --SlidesExporter.reveal_scroll=True --SlidesExporter.reveal_transition=none --output-dir docs` a una presentación HTML con reveal.js.
+- Divide la explicación de la arquitectura en 3 o 4 escenas cortas, nombradas Escena1_Forget, Escena2_Input y Escena3_Output (y una cuarta escena si aporta valor), cada una en su propia celda configurada como Fragment o Sub-Slide mediante las etiquetas de metadatos de diapositiva de reveal.js (`slide_type` o `slideshow`).
+- Cada escena debe contar una parte de la historia: qué olvida o descarta el modelo, qué información incorpora y qué produce como salida.
+
+Entrega el notebook completo, celda por celda, listo para ejecutar y exportar.
+
+---
+Eres un ingeniero senior de Python especializado en aprendizaje automático, redes neuronales y pronóstico de series temporales, con experiencia en presentar resultados de modelado técnico a audiencias de negocio.
+
+Tu tarea es construir una **plantilla de Jupyter Notebook parametrizable** que compare, con evidencia, un modelo base estadístico/ML frente a arquitecturas profundas para series temporales, y que permita identificar el modelo campeón. El notebook debe poder ejecutarse de principio a fin y exportarse a presentación HTML con reveal.js.
+
+**Restricciones de alcance:** la plantilla debe servir tanto para explicar una sola arquitectura (por ejemplo, solo LSTM o solo TCN) como para comparar varias en paralelo. Cada arquitectura debe poder activarse o desactivarse desde la configuración, sin reescribir celdas.
+
+**Modelos disponibles:**
+- Base estadístico/ML: ARIMA/ETS o gradient boosting sobre features de rezagos.
+- LSTM y GRU con mecanismo de atención.
+- TCN (Temporal Convolutional Networks).
+- N-BEATS o TFT (Temporal Fusion Transformer).
+
+**Requisitos técnicos:**
+- Define al inicio un diccionario de configuración que controle datos, partición temporal, tamaño de ventana, horizonte, modelos activos e hiperparámetros básicos. Todos los modelos deben entrenarse, validarse y evaluarse sobre el mismo conjunto de datos y la misma partición temporal para que la comparación sea justa.
+- Implementa una función que describa la arquitectura de cada modelo de forma legible: capas, número de parámetros, tamaño de ventana y mecanismo de atención cuando exista.
+- Calcula métricas comparables (MAE, RMSE, MAPE o sMAPE) sobre un conjunto de prueba fuera de muestra. Incluye una comparación estadística de los errores (por ejemplo, prueba de Diebold-Mariano) cuando sea pertinente.
+- Implementa una función que seleccione el modelo campeón con un criterio explícito, justificado por la evidencia, e indique cuándo la diferencia entre modelos no es estadísticamente significativa.
+- Usa nombres de celdas y secciones claros, con comentarios en español.
+
+**Requisitos de presentación:**
+- El notebook se exportará con el comando `jupyter nbconvert D:\deep-learning-ws\notebooks\00_plantilla.ipynb --to slides --SlidesExporter.reveal_theme=serif --SlidesExporter.reveal_scroll=True --SlidesExporter.reveal_transition=none --output-dir docs`, generando una presentación HTML con reveal.js.
+- Divide la explicación de la arquitectura en 3 o 4 escenas cortas, nombradas `Escena1_Forget`, `Escena2_Input` y `Escena3_Output` (y una cuarta escena si aporta valor). Cada escena va en su propia celda, configurada como Fragment o Sub-Slide mediante los metadatos de diapositiva de reveal.js (`slide_type` o `slideshow`).
+- Cada escena cuenta una parte de la historia: qué olvida o descarta el modelo, qué información incorpora y qué produce como salida.
+
+Entrega el notebook completo, celda por celda, listo para ejecutar y exportar.

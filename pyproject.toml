@@ -24,6 +24,7 @@ dependencies = [
     "scipy==1.18.1",
     "pydantic==2.14.1",
     "python-dotenv==1.2.4",
+    "manim==0.22.1"
 ]
 
 [project.optional-dependencies]
