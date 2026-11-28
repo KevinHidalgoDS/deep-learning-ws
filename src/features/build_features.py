@@ -59,6 +59,9 @@ from sklearn.preprocessing import RobustScaler, StandardScaler
 from src.config import DEFAULT_CONFIG_PATH, PROJECT_PATH, read_config_mapping
 from src.data.preprocess import HOURLY_FILE, IMPUTED_SUFFIX
 from src.utils.logger import log_event
+from src.utils import logger as log
+
+logger = log.LOGGER
 
 # -----------------------------------------------------------------------------
 # CONFIGURACIÓN DE CONSTANTES Y LOGGING DEL MÓDULO
@@ -70,7 +73,8 @@ UNSCALED_SUFFIXES = (IMPUTED_SUFFIX, "_sin", "_cos")
 METADATA_FILE = "feature_metadata.json"
 HOURS_PER_DAY = 24
 
-logger = logging.getLogger(__name__)
+# logger = logging.getLogger(__name__)
+logging.getLogger(__name__)
 if not logger.handlers:
     _console_handler = logging.StreamHandler()
     _console_formatter = logging.Formatter(

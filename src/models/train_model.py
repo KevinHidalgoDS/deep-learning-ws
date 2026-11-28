@@ -78,6 +78,9 @@ from src.models.architectures import (
     seasonal_naive,
 )
 from src.utils.logger import log_event
+from src.utils import logger as log
+
+logger = log.LOGGER
 
 # -----------------------------------------------------------------------------
 # CONFIGURACIÓN DE CONSTANTES Y LOGGING DEL MÓDULO
@@ -87,7 +90,8 @@ SUMMARY_FILE = "training_summary.json"
 BASELINE_FILE = "ridge_baseline.pkl"
 SEASON_HOURS = 24
 
-logger = logging.getLogger(__name__)
+# logger = logging.getLogger(__name__)
+logging.getLogger(__name__)
 if not logger.handlers:
     _console_handler = logging.StreamHandler()
     _console_handler.setFormatter(

@@ -1,5 +1,79 @@
 # 🧠 Deep Learning - 3011087
 
+## Proyecto: pronóstico del precio de bolsa colombiano
+
+El campeón registrado es una TCN que usa 96 horas de entrada para pronosticar
+simultáneamente 24 precios horarios. En prueba obtuvo MAE **122,69 COP/kWh**,
+RMSE **186,96 COP/kWh** y MAPE acotado **17,70 %**. La persistencia diaria logró
+MAE **106,17 COP/kWh**: el MAE de la TCN es **15,56 % mayor**. La evaluación
+incluye 249 ventanas y 5.976 pares ventana-horizonte solapados; los objetivos van
+de 2026-09-19 16:00 a 2026-09-30 23:00, hora de Colombia.
+Fuente: `reports/metrics/test_summary.json`. La selección del campeón excluyó
+las persistencias, aunque estas se reportan como referencias.
+
+**Punto de partida reproducible:** se requiere Python 3.14, acceso a SIMEM o
+exportaciones locales y espacio para modelos y datos. En PowerShell, desde la raíz:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-docs.txt
+```
+
+En Linux/macOS activa con `source .venv/bin/activate`; alternativamente,
+`bash scripts/setup_env.sh` crea el entorno e instala `requirements.txt`.
+Para Conda usa `conda env create -f environment.yml` y
+`conda activate simem-energy-price-forecast`; instala también
+`requirements-docs.txt` si vas a usar MkDocs.
+
+**Pipeline desde la raíz**, con la configuración de `config/config.yaml`:
+
+```powershell
+python -m src.data.make_dataset
+python -m src.data.preprocess
+python -m src.features.build_features
+python -m src.models.train_model
+python -m src.models.optimize
+python -m src.models.predict_model
+python -m src.visualization.visualize
+python -m streamlit run dashboards/app.py
+```
+
+La ingesta admite `--start AAAA-MM-DD --end AAAA-MM-DD` o
+`--local-dir RUTA`; preprocesamiento admite `--snapshot RUTA`. Los módulos
+aceptan `--config RUTA`; entrenamiento y optimización permiten `--models` y
+`--epochs`, y optimización también `--trials`. Consulta `--help` para los detalles.
+El rango de configuración es 2026-06-01 a 2026-09-30; el cálculo completo puede
+ser costoso. Los comandos posteriores a ingesta sobrescriben salidas con nombres
+fijos: respalda los artefactos si deseas conservar el experimento anterior.
+
+Muchos binarios, snapshots y Parquet están ignorados por Git. En un clon limpio
+hay que restaurar los archivos originales o ejecutar el pipeline; reingestar puede
+seleccionar revisiones más recientes y reentrenar puede cambiar los resultados.
+La evaluación y visualización existentes usan la ruta absoluta guardada en
+`models/trained/champion.json`: si se trasladan artefactos, actualiza `path` a
+la ubicación local o vuelve a exportar el campeón. La app carga el checkpoint local
+sin usar esa ruta; requiere `champion.json`, `champion.pt`, `scaler.pkl`,
+`feature_metadata.json`, `validation.npz` y `test.npz` correspondientes entre sí.
+Usa solo checkpoints y archivos joblib de confianza.
+
+La aplicación explora cortes históricos de prueba, no datos en vivo. Sus bandas
+de predicción nominales del 90 % usan cuantiles 5 y 95 % de residuos por horizonte
+en validación; no son intervalos de confianza ni tienen cobertura garantizada.
+Validación también seleccionó el modelo y sus ventanas se solapan; no se ha
+registrado cobertura de prueba. Las tablas de métricas y explicabilidad son
+artefactos estáticos y deben regenerarse al cambiar el experimento.
+
+Consulta [arquitectura](docs/architecture.md), [metodología](docs/methodology.md)
+y el [informe final](reports/informe_final_unal.md). Para el sitio:
+
+```powershell
+python -m mkdocs serve
+# o generar el sitio estático:
+python -m mkdocs build
+```
+
 [![Python Version](https://img.shields.io/badge/python-3.14%2B-blue.svg)](https://www.python.org/)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![Linter: Flake8 & SonarQube](https://img.shields.io/badge/linter-flake8_|_sonarqube-brightgreen.svg)](https://flake8.pycqa.org/)
@@ -52,7 +126,6 @@ pipelines de datos, se recomienda la siguiente jerarquía de archivos:
 │   ├── figures/         # imágenes generadas por scripts/notebooks (versionadas o regenerables).
 ├── scripts/             # Automatización.
 ├── .gitignore           # Archivos ignorados por Git.
-├── dvc.yaml             # Pipeline de versionado de datos y modelos.
 ├── environment.yml      # Dependencias para Conda.
 ├── requirements.txt     # Dependencias para pip.
 └── README.md            # Este archivo.
@@ -96,7 +169,7 @@ cd deep-learning-ws
 
 ```bash
 conda env create -f environment.yml
-conda activate deep-learning-ws
+conda activate simem-energy-price-forecast
 ```
 
 **3. (Alternativa) Instalación vía pip:**
@@ -114,7 +187,7 @@ pip install -r requirements.txt
 ### Sprint 1 — SIMEM y precio de bolsa
 
 Desde la raíz, ejecuta `python -m src.data.make_dataset`. El rango de ejemplo
-es marzo–abril de 2024; cámbialo en `config/config.yaml` o pasa
+es junio–septiembre de 2026; cámbialo en `config/config.yaml` o pasa
 `--start 2024-04-01 --end 2024-04-30` (ambas fechas inclusive). La
 [API pública de XM](https://github.com/EquipoAnaliticaXM/API_XM#simem-1)
 no requiere token. Para trabajar sin red, añade `--local-dir RUTA` con
@@ -167,16 +240,11 @@ El código está modularizado para separar las pruebas interactivas de la ejecuc
 
 - **Exploración:** Utiliza la carpeta `notebooks/` para experimentación inicial o al ejecutar
   prácticas sincrónicas en **Google Colab**.
-- **Entrenamiento:** Para correr optimizaciones completas y simulaciones robustas (como
-  simulaciones de Monte Carlo o búsquedas exhaustivas en grilla), ejecuta los módulos directamente
-  desde la terminal:
+- **Entrenamiento:** Ejecuta los módulos reales desde la raíz:
 
 ```bash
-# Ejemplo: Optimización de Random Forest (Práctica 1)
-python src/models/train_rf_optimization.py --method grid_search
-
-# Ejemplo: Optimización de Redes Neuronales (Práctica 2)
-python src/models/train_nn_optimization.py --method gradient_descent
+python -m src.models.train_model
+python -m src.models.optimize
 ```
 
 ---

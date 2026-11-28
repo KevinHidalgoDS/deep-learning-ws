@@ -60,13 +60,17 @@ from urllib3.util.retry import Retry
 
 from src.config import DEFAULT_CONFIG_PATH, PROJECT_PATH, read_config_mapping
 from src.utils.logger import log_event
+from src.utils import logger as log
+
+logger = log.LOGGER
 
 # -----------------------------------------------------------------------------
 # CONFIGURACIÓN DE CONSTANTES Y LOGGING DEL MÓDULO
 # -----------------------------------------------------------------------------
 MAX_CHUNK_DAYS = 31
 
-logger = logging.getLogger(__name__)
+# logger = logging.getLogger(__name__)
+logging.getLogger(__name__)
 if not logger.handlers:
     _console_handler = logging.StreamHandler()
     _console_formatter = logging.Formatter(

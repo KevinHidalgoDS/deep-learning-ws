@@ -523,3 +523,34 @@ Tu tarea es construir una **plantilla de Jupyter Notebook parametrizable** que c
 - Cada escena cuenta una parte de la historia: qué olvida o descarta el modelo, qué información incorpora y qué produce como salida.
 
 Entrega el notebook completo, celda por celda, listo para ejecutar y exportar.
+
+ .gitignore                                         |   12 +
+ config/config.yaml                                 |   78 ++
+ notebooks/02_evaluacion_errores.ipynb              | 1061 ++++++++++++++++++++
+ reports/figures/evaluacion/error_por_hora.png      |  Bin 0 -> 135153 bytes
+ .../figures/evaluacion/hidrologia_y_termica.png    |  Bin 0 -> 211979 bytes
+ .../figures/evaluacion/importancia_temporal.png    |  Bin 0 -> 114270 bytes
+ .../figures/evaluacion/importancia_variables.png   |  Bin 0 -> 145126 bytes
+ reports/figures/evaluacion/mae_por_horizonte.png   |  Bin 0 -> 101032 bytes
+ .../figures/evaluacion/mae_por_regimen_horario.png |  Bin 0 -> 52390 bytes
+ .../evaluacion/real_vs_pronostico_dispersion.png   |  Bin 0 -> 260780 bytes
+ reports/figures/evaluacion/residuales.png          |  Bin 0 -> 169713 bytes
+ .../evaluacion/serie_real_vs_pronostico.png        |  Bin 0 -> 434628 bytes
+ .../metrics/importancia_gradientes_integrados.csv  |   35 +
+ reports/metrics/postmortem_condiciones.csv         |    7 +
+ reports/metrics/test_metrics.csv                   |    5 +
+ reports/metrics/test_metrics_by_horizon.csv        |   25 +
+ reports/metrics/test_summary.json                  |  117 +++
+ src/data/preprocess.py                             |  392 ++++++++
+ src/features/__init__.py                           |    0
+ src/features/build_features.py                     |  415 ++++++++
+ src/models/__init__.py                             |    1 +
+ src/models/architectures.py                        |  426 ++++++++
+ src/models/optimize.py                             |  359 +++++++
+ src/models/predict_model.py                        |  365 +++++++
+ src/models/train_model.py                          |  684 +++++++++++++
+ src/visualization/__init__.py                      |    1 +
+ src/visualization/visualize.py                     |  481 +++++++++
+ tests/test_evaluation.py                           |  208 ++++
+ tests/test_features.py                             |  269 +++++
+ tests/test_models.py                               |  285 ++++++

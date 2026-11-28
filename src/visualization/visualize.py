@@ -76,6 +76,9 @@ from src.models.predict_model import (
 )
 from src.models.train_model import load_network
 from src.utils.logger import log_event
+from src.utils import logger as log
+
+logger = log.LOGGER
 
 # -----------------------------------------------------------------------------
 # CONFIGURACIÓN DE CONSTANTES Y LOGGING DEL MÓDULO
@@ -100,7 +103,8 @@ LABELS = {
 }
 UNIT = "COP/kWh"
 
-logger = logging.getLogger(__name__)
+# logger = logging.getLogger(__name__)
+logging.getLogger(__name__)
 if not logger.handlers:
     _console_handler = logging.StreamHandler()
     _console_handler.setFormatter(

@@ -157,6 +157,8 @@ extra:
 
 nav:
   - Inicio: index.md
+  - Arquitectura: architecture.md
+  - Metodología: methodology.md
   - src:
       - data: src_data.md
   - Cuadernos Jupyter:
