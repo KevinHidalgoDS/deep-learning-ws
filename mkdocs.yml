@@ -175,4 +175,5 @@ nav:
   - Presentación:
       # - Markdown Reveals: presentacion.md
       # - Reveals: presentacion-html/presentacion.html
-      - Jupyter: 02_presentacion.slides.html
+      # - Jupyter: 02_presentacion.slides.html
+      - Sustentación: 03_presentacion.slides.html
