@@ -52,6 +52,7 @@ import argparse
 import json
 import logging
 import shutil
+import sys
 from collections.abc import Callable
 from pathlib import Path
 
@@ -75,7 +76,10 @@ from src.models.train_model import (
     train_baseline,
     train_network,
 )
+from src.utils import logger as log
 from src.utils.logger import log_event
+
+logger = log.LOGGER
 
 # -----------------------------------------------------------------------------
 # CONFIGURACIÓN DE CONSTANTES Y LOGGING DEL MÓDULO
@@ -86,7 +90,8 @@ CHAMPION_NETWORK_FILE = "champion.pt"
 CHAMPION_RIDGE_FILE = "champion.pkl"
 PRUNER_WARMUP_EPOCHS = 5
 
-logger = logging.getLogger(__name__)
+# logger = logging.getLogger(__name__)
+logging.getLogger(__name__)
 if not logger.handlers:
     _console_handler = logging.StreamHandler()
     _console_handler.setFormatter(
@@ -97,6 +102,7 @@ if not logger.handlers:
     logger.addHandler(_console_handler)
     logger.setLevel(logging.INFO)
 
+logger.info("Python %s on %s", sys.version, sys.platform)
 
 # -----------------------------------------------------------------------------
 # ESPACIO DE BÚSQUEDA Y OBJETIVO

@@ -75,7 +75,10 @@ from src.models.train_model import (
     load_split,
     to_cop,
 )
+from src.utils import logger as log
 from src.utils.logger import log_event
+
+logger = log.LOGGER
 
 # -----------------------------------------------------------------------------
 # CONFIGURACIÓN DE CONSTANTES Y LOGGING DEL MÓDULO
@@ -87,7 +90,8 @@ PREDICTIONS_FILE = "test_predictions.parquet"
 SUMMARY_FILE = "test_summary.json"
 UP, DOWN = "sube", "baja"
 
-logger = logging.getLogger(__name__)
+# logger = logging.getLogger(__name__)
+logging.getLogger(__name__)
 if not logger.handlers:
     _console_handler = logging.StreamHandler()
     _console_handler.setFormatter(

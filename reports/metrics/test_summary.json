@@ -2,15 +2,15 @@
   "champion": {
     "architecture": "tcn",
     "params": {
-      "learning_rate": 0.0002425547917876514,
+      "learning_rate": 0.0026070247583707684,
       "lookback_steps": 96,
       "hidden_units": 256,
-      "dropout": 0.014371618618746335
+      "dropout": 0.2623782158161189
     },
     "lookback": 96,
     "val_cop": {
-      "mae": 114.29273413178343,
-      "rmse": 146.16022748119258
+      "mae": 114.45000218890408,
+      "rmse": 150.84946132233895
     }
   },
   "test": {
@@ -24,92 +24,92 @@
   "hours_below_mape_floor": 0,
   "metrics": {
     "champion": {
-      "mae": 112.5036749495,
-      "rmse": 176.5061831141,
-      "mape_acotado": 15.6124767281,
-      "smape": 15.7667243285,
-      "acierto_direccional": 69.1189299215,
-      "mejora_mae_vs_naive_24h": -0.0575272715,
-      "mejora_mae_vs_naive_168h": 0.1273207795,
-      "mejora_mae_vs_ridge": 0.5911105502
+      "mae": 122.6861461197,
+      "rmse": 186.9639604901,
+      "mape_acotado": 17.7034294478,
+      "smape": 17.0844615262,
+      "acierto_direccional": 67.1416357937,
+      "mejora_mae_vs_naive_24h": -0.1555722872,
+      "mejora_mae_vs_naive_168h": 0.0522801622,
+      "mejora_mae_vs_ridge": 0.5577203329
     },
     "naive_24h": {
-      "mae": 106.3837103571,
-      "rmse": 161.6043474646,
-      "mape_acotado": 15.6687185769,
-      "smape": 15.6563181122,
-      "acierto_direccional": 55.5684792091,
+      "mae": 106.1691661191,
+      "rmse": 161.5160195411,
+      "mape_acotado": 15.5301974183,
+      "smape": 15.5179593644,
+      "acierto_direccional": 57.0247933884,
       "mejora_mae_vs_naive_24h": 0.0,
-      "mejora_mae_vs_naive_168h": 0.1747927037,
-      "mejora_mae_vs_ridge": 0.613353281
+      "mejora_mae_vs_naive_168h": 0.1798697076,
+      "mejora_mae_vs_ridge": 0.6172635221
     },
     "naive_168h": {
-      "mae": 128.9175590593,
-      "rmse": 179.1811665536,
-      "mape_acotado": 18.7570497512,
-      "smape": 20.3706712593,
-      "acierto_direccional": 67.1416109334,
-      "mejora_mae_vs_naive_24h": -0.2118167211,
+      "mae": 129.4540234643,
+      "rmse": 175.3087667314,
+      "mape_acotado": 18.7816677729,
+      "smape": 20.6372037721,
+      "acierto_direccional": 65.8592191508,
+      "mejora_mae_vs_naive_24h": -0.2193184537,
       "mejora_mae_vs_naive_168h": 0.0,
-      "mejora_mae_vs_ridge": 0.5314550408
+      "mejora_mae_vs_ridge": 0.5333223496
     },
     "ridge": {
-      "mae": 275.1444797687,
-      "rmse": 319.7722489982,
-      "mape_acotado": 47.1046749941,
-      "smape": 35.9177756074,
-      "acierto_direccional": 71.2416400116,
-      "mejora_mae_vs_naive_24h": -1.5863403226,
-      "mejora_mae_vs_naive_168h": -1.134266905,
+      "mae": 277.3949499424,
+      "rmse": 322.4293529593,
+      "mape_acotado": 47.4302359221,
+      "smape": 36.0806572263,
+      "acierto_direccional": 69.4784838985,
+      "mejora_mae_vs_naive_24h": -1.6127637626,
+      "mejora_mae_vs_naive_168h": -1.1428067087,
       "mejora_mae_vs_ridge": 0.0
     }
   },
   "confusion_matrices": {
     "champion": {
       "sube": {
-        "sube": 1218,
-        "baja": 575,
+        "sube": 1173,
+        "baja": 654,
         "igual": 0
       },
       "baja": {
-        "sube": 487,
-        "baja": 1159,
+        "sube": 499,
+        "baja": 1183,
         "igual": 0
       }
     },
     "naive_24h": {
       "sube": {
-        "sube": 990,
-        "baja": 153,
+        "sube": 1045,
+        "baja": 132,
         "igual": 650
       },
       "baja": {
-        "sube": 182,
-        "baja": 921,
+        "sube": 183,
+        "baja": 956,
         "igual": 543
       }
     },
     "naive_168h": {
       "sube": {
         "sube": 1171,
-        "baja": 179,
-        "igual": 443
+        "baja": 202,
+        "igual": 454
       },
       "baja": {
-        "sube": 94,
-        "baja": 1138,
-        "igual": 414
+        "sube": 116,
+        "baja": 1140,
+        "igual": 426
       }
     },
     "ridge": {
       "sube": {
-        "sube": 1290,
-        "baja": 503,
+        "sube": 1282,
+        "baja": 545,
         "igual": 0
       },
       "baja": {
-        "sube": 486,
-        "baja": 1160,
+        "sube": 526,
+        "baja": 1156,
         "igual": 0
       }
     }

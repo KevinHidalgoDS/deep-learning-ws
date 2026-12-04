@@ -27,6 +27,8 @@ directories=(
   "src"
   "tests"
   "docs"
+  "dashboards"
+  "notebooks"
   "scripts"
 )
 

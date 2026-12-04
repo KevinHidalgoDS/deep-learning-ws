@@ -7,6 +7,7 @@ dependencies = [
     "numpy==2.5.2",
     "pandas==2.3.3",
     "polars==1.33.1",
+    "pyarrow==26.0.0",
     "scikit-learn==1.9.1",
     "torch==2.15.0",
     "optuna==4.5.0",
@@ -24,6 +25,7 @@ dependencies = [
     "scipy==1.18.1",
     "pydantic==2.14.1",
     "python-dotenv==1.2.4",
+    "manim==0.22.1"
 ]
 
 [project.optional-dependencies]
@@ -57,12 +59,12 @@ dev = [
 
 [tool.black]
 line-length = 100
-include = '^(common|tests)/'
+include = '^(src|tests)/'
 
 [tool.isort]
 profile = "black"
 line_length = 100
-src_paths = ["common", "tests"]
+src_paths = ["src", "tests"]
 
 [tool.pylint.format]
 max-line-length = 100
@@ -83,15 +85,15 @@ match = "(?!no_).*\\.py"
 
 # pip install taskipy
 [tool.taskipy.tasks]
-format = "python -m ruff check common tests --fix && python -m black ."
-pylint = "python -X utf8 -m pylint common/ tests/ > pylint.log"
+format = "python -m ruff check src tests --fix && python -m black ."
+pylint = "python -X utf8 -m pylint src/ tests/ > pylint.log"
 flake8 = "python -m flake8 . > flake8.log"
-ruff = "python -m ruff check common tests --output-format=full > ruff.log"
-pydocstyle = "python -m pydocstyle common/ tests/ > pydocstyle.log"
-mypy = "python -m mypy common/ tests/ > mypy.log"
-pyrefly = "pyrefly check common tests > pyrefly.log"
+ruff = "python -m ruff check src tests --output-format=full > ruff.log"
+pydocstyle = "python -m pydocstyle src/ tests/ > pydocstyle.log"
+mypy = "python -m mypy src/ tests/ > mypy.log"
+pyrefly = "pyrefly check src tests > pyrefly.log"
 test = "python -m pytest > pytest.log"
-test-cov = "python -X utf8 -m pytest --cov=common --cov-report=term-missing > pytestcov.log"
+test-cov = "python -X utf8 -m pytest --cov=src --cov-report=term-missing > pytestcov.log"
 lint = "task pylint && task ruff && task pydocstyle && task mypy && task pyrefly"
 
 # --- Comandos agregados para pip-tools ---
@@ -105,7 +107,7 @@ all = "task format && task lint && task test-cov"
 python_version = "3.14"
 strict = true
 ignore_missing_imports = true
-files = ["common", "tests"]
+files = ["src", "tests"]
 exclude = "(^|/|\\\\)no_[^/\\\\]*\\.py$"
 
 [tool.pytest.ini_options]
@@ -114,7 +116,7 @@ python_files = "test_*.py"
 addopts = "-ra -q"
 
 [tool.coverage.run]
-source = ["common"]
+source = ["src"]
 omit = ["tests/*", "**/__init__.py"]
 
 [tool.coverage.report]
@@ -129,7 +131,7 @@ build-backend = "setuptools.build_meta"
 python-version = "3.14"
 
 includes = [
-    "common",
+    "src",
     "tests"
 ]
 
@@ -144,7 +146,7 @@ excludes = [
 [tool.ruff]
 line-length = 100
 target-version = "py314"
-src = ["common", "tests"]
+src = ["src", "tests"]
 
 fix = true
 show-fixes = true

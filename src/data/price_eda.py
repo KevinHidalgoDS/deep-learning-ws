@@ -53,14 +53,18 @@ import numpy as np
 import pandas as pd
 import requests
 
+from src.utils import logger as log
 from src.utils.logger import log_event
+
+logger = log.LOGGER
 
 # -----------------------------------------------------------------------------
 # CONFIGURACIÓN DE CONSTANTES Y LOGGER DEL MÓDULO
 # -----------------------------------------------------------------------------
 XM_HOURS = tuple(f"Values_Hour{hour:02d}" for hour in range(1, 25))
 
-logger = logging.getLogger(__name__)
+# logger = logging.getLogger(__name__)
+logging.getLogger(__name__)
 if not logger.handlers:
     _console_handler = logging.StreamHandler()
     _console_formatter = logging.Formatter(
