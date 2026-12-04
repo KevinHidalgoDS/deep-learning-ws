@@ -59,8 +59,8 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 from src.config import DEFAULT_CONFIG_PATH, PROJECT_PATH, read_config_mapping
-from src.utils.logger import log_event
 from src.utils import logger as log
+from src.utils.logger import log_event
 
 logger = log.LOGGER
 

@@ -75,8 +75,8 @@ from src.models.train_model import (
     load_split,
     to_cop,
 )
-from src.utils.logger import log_event
 from src.utils import logger as log
+from src.utils.logger import log_event
 
 logger = log.LOGGER
 

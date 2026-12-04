@@ -13,8 +13,9 @@ logger.info("variables de configuracion:\n%s", config)
 config.paths.data.raw
 
 #%%
-import sys
 import logging
+import sys
+
 from src.utils.logger import log_event
 
 # logger = logging.getLogger(__name__)

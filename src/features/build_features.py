@@ -58,8 +58,8 @@ from sklearn.preprocessing import RobustScaler, StandardScaler
 
 from src.config import DEFAULT_CONFIG_PATH, PROJECT_PATH, read_config_mapping
 from src.data.preprocess import HOURLY_FILE, IMPUTED_SUFFIX
-from src.utils.logger import log_event
 from src.utils import logger as log
+from src.utils.logger import log_event
 
 logger = log.LOGGER
 

@@ -1,7 +1,9 @@
 site_name: Deep Learning
 site_description: Documentación y laboratorio de Deep Learning
 site_author: Milena Castaño, Lissy Grace, Kelly Monsalve, Sebastian Sanchez, Kevin Hidalgo
-copyright: "Copyright &copy; 2026 Milena Castaño, Lissy Grace, Kelly Monsalve, Sebastian Sanchez, Kevin Hidalgo - Universidad Nacional de Colombia"
+copyright:
+  "Copyright &copy; 2026 Milena Castaño, Lissy Grace, Kelly Monsalve, Sebastian Sanchez, Kevin
+  Hidalgo - Universidad Nacional de Colombia"
 
 # Enlace al repositorio (crea el botón directo en la cabecera)
 repo_name: KevinHidalgoDS/deep-learning-ws
@@ -12,6 +14,7 @@ hooks:
 
 watch:
   - notebooks
+  - config/config.yaml
 
 # -----------------------------------------------------------------------------
 # TEMA
@@ -76,7 +79,7 @@ plugins:
             show_signature_annotations: true
             # show_attributes: false # <-- Oculta todas las variables y constantes
             filters:
-              - "!^_[^_]"             # (Por defecto) Oculta variables privadas con un solo guion bajo
+              - "!^_[^_]" # (Por defecto) Oculta variables privadas con un solo guion bajo
               - "!^__[a-zA-Z0-9_]+__$" # Oculta todas las variables dunder (__version__, __authors__, etc.)
   - mkdocs-jupyter:
       include_source: true
@@ -132,11 +135,12 @@ markdown_extensions:
       generic: true
   - pymdownx.tabbed:
       alternate_style: true
-  - pymdownx.inlinehilite
-  - pymdownx.arithmatex:
-      generic: true
   - pymdownx.tasklist:
       custom_checkbox: true
+  - pymdownx.snippets:
+      base_path:
+        - !relative $config_dir
+      check_paths: true
   - footnotes
 
 extra_javascript:
@@ -159,10 +163,15 @@ nav:
   - Inicio: index.md
   - Arquitectura: architecture.md
   - Metodología: methodology.md
+  - Configuración: config.md
   - src:
       - data: src_data.md
+      - feature: src_feature.md
+      - models: src_models.md
+      - visualization: src_visualization.md
   - Cuadernos Jupyter:
       - EDA: notebooks/01_eda_simem_precio_bolsa.ipynb
+      - Análisis post-mortem: notebooks/02_evaluacion_errores.ipynb
   - Presentación:
       # - Markdown Reveals: presentacion.md
       # - Reveals: presentacion-html/presentacion.html

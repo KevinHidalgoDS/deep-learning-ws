@@ -27,7 +27,10 @@ def test_forecast_frame_uses_cut_and_adds_asymmetric_residuals() -> None:
     )
     assert str(frame["fecha"][0]) == "2026-09-19 16:00:00-05:00"
     assert frame[["Real", "Pronóstico", "Inferior", "Superior"]].iloc[0].tolist() == [
-        10.0, 11.0, 9.0, 15.0
+        10.0,
+        11.0,
+        9.0,
+        15.0,
     ]
     with pytest.raises(ValueError, match="horizonte seleccionado"):
         forecast_frame("2026-09-19", np.ones(2), np.ones(2), np.zeros((2, 2)), 3)
@@ -45,7 +48,10 @@ def test_forecast_crops_history_and_inverts_target_scale() -> None:
             return values * 10 + 100
 
     result = forecast(
-        Model(), None, {"lookback": 2}, {"target": Scaler()},
+        Model(),
+        None,
+        {"lookback": 2},
+        {"target": Scaler()},
         np.array([[[1.0], [2.0], [3.0]]]),
     )
     np.testing.assert_array_equal(result, [[110.0, 120.0]])

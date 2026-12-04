@@ -77,8 +77,8 @@ from src.models.architectures import (
     point_forecast,
     seasonal_naive,
 )
-from src.utils.logger import log_event
 from src.utils import logger as log
+from src.utils.logger import log_event
 
 logger = log.LOGGER
 

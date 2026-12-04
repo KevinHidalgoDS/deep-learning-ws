@@ -60,8 +60,8 @@ import yaml
 
 from src.config import DEFAULT_CONFIG_PATH, PROJECT_PATH, read_config_mapping
 from src.data.make_dataset import IngestionError, read_snapshot
-from src.utils.logger import log_event
 from src.utils import logger as log
+from src.utils.logger import log_event
 
 logger = log.LOGGER
 

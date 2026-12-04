@@ -53,8 +53,8 @@ import numpy as np
 import pandas as pd
 import requests
 
-from src.utils.logger import log_event
 from src.utils import logger as log
+from src.utils.logger import log_event
 
 logger = log.LOGGER
 

@@ -13,9 +13,12 @@ SIMEM / exportaciones locales
   -> dashboards/app.py y documentación
 ```
 
-La configuración central es `config/config.yaml`. `scripts/setup_env.sh` prepara un
-entorno Bash; los pipelines se ejecutan como módulos de `src`, no como scripts de esa
-carpeta. Sus comandos están en el `README.md` de la raíz.
+La configuración central es `config/config.yaml`. En `scripts/`, `setup_env.sh` y
+`setup_env.ps1` preparan el entorno virtual en Bash y PowerShell, mientras que
+`run_pipeline.sh` y `run_pipeline.ps1` encadenan el pipeline completo (ingesta,
+preprocesamiento, características, entrenamiento, optimización, evaluación y figuras).
+También es posible ejecutar cada etapa por separado como módulo de `src`; sus comandos
+están detallados en el `README.md` de la raíz.
 
 ## Red campeona
 
